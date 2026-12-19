@@ -31,7 +31,7 @@ function loadLibrary(){
 function acceptCode(raw){
  if(ended||pending||capturing||total>=max)return;
  const code=String(raw||'').trim().toUpperCase();
- if(!/^[A-Z0-9][A-Z0-9#._\/-]{0,79}$/.test(code)){message('Código no válido. Enfoca un delivery.','warn');return;}
+ if(!/^[A-Z0-9][A-Z0-9#.$_\/-]{0,79}$/.test(code)){message('Código no válido. Enfoca un delivery.','warn');return;}
  if(scannerStarted&&code===lastCode)return;
  lastCode=code;pending={seq:++seq,delivery:code};
  if(scannerStarted)try{scanner.pause(true);}catch(_){}
